@@ -69,7 +69,16 @@ export class UserController {
     @Body() body: { name: string; email: string; password: string },
   ) {
     const { name, email, password } = body;
+    const existing = await this.userService.findByEmail(email);
+    if (existing) {
+      return { success: false, message: 'อีเมลนี้มีผู้ใช้แล้ว' };
+    }
+
     const newUser = await this.userService.createUser(name, email, password);
-    return { success: true, message: 'สมัครสมาชิกสำเร็จ', user: newUser };
+    return {
+      success: true,
+      message: 'สมัครสมาชิกสำเร็จ',
+      user: { id: newUser.id, name: newUser.name, email: newUser.email },
+    };
   }
 }

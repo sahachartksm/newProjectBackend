@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserModule } from './user/user.module';
 import { JwtModule } from '@nestjs/jwt';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { JwtModule } from '@nestjs/jwt';
       secret: 'SECRET_KEY', // 👉 ควรเก็บใน .env จริง ๆ
       signOptions: { expiresIn: '1h' }, // อายุ token 1 ชั่วโมง
     }),
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
